@@ -1,3 +1,11 @@
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["E402", "SLF001"]
+# HA entities declare _attr_* class attributes with mutable defaults by design
+extend-ignore = ["RUF012"]
