@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Attach zip to release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set manifest version from tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          jq --arg v "$version" '.version = $v' custom_components/surplife/manifest.json > manifest.tmp
+          mv manifest.tmp custom_components/surplife/manifest.json
+      - name: Build zip
+        run: cd custom_components/surplife && zip -r "$GITHUB_WORKSPACE/surplife.zip" . -x '*__pycache__*'
+      - name: Upload zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" surplife.zip --clobber

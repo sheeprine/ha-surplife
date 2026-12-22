@@ -1,0 +1,11 @@
+set_segments:
+  target:
+    entity:
+      integration: surplife
+      domain: light
+  fields:
+    colors:
+      required: true
+      example: "[[255, 0, 0], [0, 255, 0], [0, 0, 255]]"
+      selector:
+        object:

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the Surplife lamp to add. Close the Surplife app first: the lamp only accepts one Bluetooth connection.",
+        "data": { "address": "Device" }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}? Close the Surplife app first: the lamp only accepts one Bluetooth connection."
+      }
+    },
+    "abort": {
+      "already_configured": "This lamp is already configured.",
+      "no_devices_found": "No Bluetooth devices found. Make sure the lamp is powered and in range of a Bluetooth adapter or ESPHome proxy."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Surplife lamp options",
+        "data": {
+          "family": "Protocol family",
+          "segments": "Segment count (0 = ask the lamp)",
+          "idle_disconnect": "Disconnect after idle (0 = stay connected)",
+          "poll_interval": "Poll interval (0 = no polling)"
+        },
+        "data_description": {
+          "family": "Auto-detect from the lamp's product id. Force 'symphony' for addressable/segment lamps (IOTBT...) or 'standard' for plain RGB lamps (IOTWF.../LEDnetWF...) if colours don't work.",
+          "idle_disconnect": "Releasing the connection lets the Surplife phone app connect again.",
+          "poll_interval": "Each poll briefly connects to the lamp."
+        }
+      }
+    }
+  },
+  "selector": {
+    "family": {
+      "options": {
+        "auto": "Auto-detect",
+        "symphony": "Symphony (segment / IOTBT lamps)",
+        "standard": "Standard (IOTWF / LEDnetWF lamps)"
+      }
+    }
+  },
+  "services": {
+    "set_segments": {
+      "name": "Set segments",
+      "description": "Paint the lamp's segments with a list of colours (symphony lamps only). The list is repeated to fill every segment.",
+      "fields": {
+        "colors": {
+          "name": "Colours",
+          "description": "List of [R, G, B] colours, one per segment."
+        }
+      }
+    }
+  }
+}

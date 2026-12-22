@@ -1,0 +1,19 @@
+{
+  "domain": "surplife",
+  "name": "Surplife BLE Lamp",
+  "bluetooth": [
+    { "local_name": "IOTBT*", "connectable": true },
+    { "local_name": "IOTWF*", "connectable": true },
+    { "local_name": "LEDnetWF*", "connectable": true }
+  ],
+  "codeowners": ["@sheeprine"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/sheeprine/ha-surplife",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sheeprine/ha-surplife/issues",
+  "loggers": ["custom_components.surplife"],
+  "requirements": ["bleak-retry-connector>=3.5.0"],
+  "version": "0.1.0"
+}
