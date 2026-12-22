@@ -24,11 +24,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.14"
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pytest-asyncio pytest-homeassistant-custom-component
+          pip install -r requirements_test.txt
+          # Install the pinned requirements of the HA components we depend on
+          python - <<'PY' > component_reqs.txt
+          import json, pathlib, homeassistant.components as c
+          base = pathlib.Path(c.__path__[0])
+          for d in ("bluetooth", "bluetooth_adapters", "usb"):
+              print(*json.loads((base / d / "manifest.json").read_text()).get("requirements", []), sep="\n")
+          PY
+          pip install -r component_reqs.txt
       - name: Protocol tests
         run: pytest tests
       - name: Home Assistant tests
